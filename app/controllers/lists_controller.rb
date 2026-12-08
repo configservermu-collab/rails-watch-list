@@ -1,6 +1,7 @@
 class ListsController < ApplicationController
   def index
     @lists = List.with_attached_cover.includes(bookmarks: :movie).order(:name)
+    @fallback_list_cover = @lists.find { |list| list.cover.attached? }&.cover
   end
 
   def show

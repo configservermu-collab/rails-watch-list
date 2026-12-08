@@ -33,9 +33,15 @@
 		overview: "Debbie Ocean gathers a crew of thieves to pull off the heist of the century.",
 		poster_url: "https://image.tmdb.org/t/p/original/MvYpKlpFukTivnlBhizGbkAe3v.jpg",
 		rating: 7.0
+	},
+	{
+		title: "Rocky",
+		overview: "A small-time Philadelphia boxer gets a rare shot at the world heavyweight championship.",
+		poster_url: "https://image.tmdb.org/t/p/w500/raayaQ9WTUGolsYHPWc2bGonu58.jpg",
+		rating: 7.8
 	}
 ].each do |movie_attributes|
-	Movie.find_or_create_by!(title: movie_attributes[:title]) do |movie|
-		movie.assign_attributes(movie_attributes)
-	end
+	movie = Movie.find_or_initialize_by(title: movie_attributes[:title])
+	movie.assign_attributes(movie_attributes)
+	movie.save!
 end

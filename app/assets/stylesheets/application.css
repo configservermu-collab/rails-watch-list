@@ -164,3 +164,278 @@ h3 { font-size: 18px; }
 	.movie-entry, .movie-entry__details { flex-direction: column; }
 	.movie-entry .button--danger { align-self: flex-start; }
 }
+
+:root {
+	color-scheme: dark;
+	--ink: #f3efe6;
+	--muted: #aaa59b;
+	--paper: #11110f;
+	--surface: #1b1a17;
+	--line: #38352e;
+	--red: #c65a43;
+	--green: #d7ad61;
+	--yellow: #e7c77f;
+}
+
+body {
+	background: var(--paper);
+	color: var(--ink);
+	font-family: "Avenir Next", Avenir, sans-serif;
+}
+
+.site-shell {
+	width: min(1280px, calc(100% - 64px));
+	padding: 26px 0 76px;
+}
+
+.masthead {
+	margin-bottom: 22px;
+}
+
+.brand {
+	display: grid;
+	gap: 1px;
+	color: var(--ink);
+	line-height: 1;
+}
+
+.brand__mark {
+	font-size: 19px;
+	letter-spacing: 0.12em;
+}
+
+.brand__caption {
+	color: var(--muted);
+	font-size: 9px;
+	letter-spacing: 0.2em;
+}
+
+.cinema-nav__links {
+	display: flex;
+	align-items: center;
+	gap: 30px;
+}
+
+.cinema-nav__link {
+	color: var(--muted);
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.cinema-nav__link:hover { color: var(--ink); }
+
+.button, .button--quiet, .button--danger {
+	border-color: var(--yellow);
+	background: var(--yellow);
+	color: #17140e;
+	font-size: 13px;
+	font-weight: 800;
+}
+
+.button:hover { background: #f2d89a; }
+
+.cinema-hero {
+	position: relative;
+	display: grid;
+	min-height: 520px;
+	grid-template-columns: minmax(0, 1fr) 220px;
+	align-items: center;
+	gap: 44px;
+	margin: 0 calc((min(1280px, 100vw - 64px) - 100vw) / 2);
+	padding: 56px max(32px, calc((100vw - 1120px) / 2));
+	overflow: hidden;
+	isolation: isolate;
+	background: #171511;
+}
+
+.cinema-hero__backdrop {
+	position: absolute;
+	z-index: -2;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 38%;
+	opacity: 0.58;
+}
+
+.cinema-hero::before {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background: linear-gradient(90deg, rgba(17, 16, 14, 0.98) 0%, rgba(17, 16, 14, 0.88) 43%, rgba(17, 16, 14, 0.3) 100%), linear-gradient(0deg, #11110f 0%, transparent 28%);
+	content: "";
+}
+
+.cinema-hero__copy { max-width: 660px; }
+
+.cinema-hero__eyebrow, .cinema-hero__index {
+	color: var(--yellow);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.cinema-hero__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 22px;
+}
+
+.cinema-hero__eyebrow span {
+	width: 24px;
+	height: 1px;
+	background: var(--yellow);
+}
+
+.cinema-hero h1 {
+	margin: 0 0 18px;
+	font-family: "Bodoni 72", Didot, Georgia, serif;
+	font-size: 88px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 0.9;
+}
+
+.cinema-hero__meta {
+	margin-bottom: 26px;
+	color: #ded8cb;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.cinema-hero__meta span { padding: 0 8px; color: var(--yellow); }
+
+.cinema-hero__tagline {
+	margin-bottom: 10px;
+	font-family: "Bodoni 72", Didot, Georgia, serif;
+	font-size: 23px;
+	font-style: italic;
+}
+
+.cinema-hero__overview {
+	max-width: 510px;
+	margin-bottom: 25px;
+	color: #c2bdb2;
+	font-size: 15px;
+}
+
+.cinema-hero__actions {
+	display: flex;
+	align-items: center;
+	gap: 22px;
+}
+
+.cinema-hero__rating { color: #d5d0c6; font-size: 12px; }
+.cinema-hero__rating strong { color: var(--yellow); font-size: 18px; }
+.cinema-hero__rating span { margin-left: 5px; color: var(--muted); font-size: 9px; letter-spacing: 0.1em; }
+
+.cinema-hero__art {
+	width: 100%;
+	margin: 0;
+	transform: rotate(2deg);
+}
+
+.cinema-hero__poster {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+	object-fit: cover;
+}
+
+.cinema-hero__art figcaption {
+	margin-top: 12px;
+	color: #c2bdb2;
+	font-size: 11px;
+	text-align: center;
+}
+
+.cinema-hero__index {
+	position: absolute;
+	right: 40px;
+	bottom: 24px;
+	margin: 0;
+	color: #c2bdb2;
+}
+
+.cinema-hero__index span { padding: 0 5px; color: var(--yellow); }
+
+.collection { padding-top: 28px; }
+
+.section-heading {
+	margin: 34px 0 20px;
+	border-bottom: 1px solid var(--line);
+	padding-bottom: 16px;
+}
+
+.section-heading .eyebrow { margin-bottom: 5px; }
+.section-heading h2 { margin: 0; font-family: "Bodoni 72", Didot, Georgia, serif; font-size: 36px; }
+.section-heading > span { color: var(--muted); font-size: 12px; }
+
+.list-grid { gap: 18px; }
+
+.list-card {
+	min-height: 250px;
+	border-color: var(--line);
+	background: var(--surface);
+	transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.list-card:hover { border-color: var(--yellow); }
+.list-card h2 { color: var(--ink); font-family: "Bodoni 72", Didot, Georgia, serif; }
+.list-card p { color: var(--muted); }
+.list-card__footer { color: var(--yellow); }
+.list-card__cover--empty { background: #24221d; }
+.empty-state { color: var(--muted); }
+
+.form-panel { border-color: var(--line); }
+.field input, .field select, .field textarea { border-color: var(--line); background: var(--surface); color: var(--ink); }
+
+@media (max-width: 720px) {
+	.site-shell { width: calc(100% - 32px); padding-top: 20px; }
+	.cinema-nav__links { gap: 14px; }
+	.cinema-nav__link { font-size: 12px; }
+	.cinema-nav__links .button { min-height: 40px; padding: 8px 11px; }
+	.cinema-hero {
+		min-height: 620px;
+		grid-template-columns: minmax(0, 1fr) 112px;
+		align-items: start;
+		gap: 12px;
+		margin: 0 -16px;
+		padding: 64px 22px 56px;
+	}
+	.cinema-hero__backdrop { object-position: 58% center; }
+	.cinema-hero::before { background: linear-gradient(90deg, rgba(17, 16, 14, 0.97), rgba(17, 16, 14, 0.68)), linear-gradient(0deg, #11110f 0%, transparent 45%); }
+	.cinema-hero h1 { font-size: 60px; }
+	.cinema-hero__tagline { font-size: 19px; }
+	.cinema-hero__overview { font-size: 14px; }
+	.cinema-hero__art { margin-top: 72px; }
+	.cinema-hero__art figcaption { font-size: 9px; }
+	.cinema-hero__index { right: 20px; bottom: 18px; }
+}
+
+@media (max-width: 420px) {
+	.cinema-hero { grid-template-columns: minmax(0, 1fr) 86px; gap: 8px; padding-inline: 16px; }
+	.cinema-hero h1 { font-size: 52px; }
+	.cinema-hero__art { margin-top: 82px; }
+	.cinema-hero__actions { align-items: flex-start; flex-direction: column; gap: 12px; }
+}
+
+.button--danger {
+	min-height: 36px;
+	border-color: var(--red);
+	background: transparent;
+	color: #e08b76;
+}
+
+.button--danger:hover {
+	border-color: #e08b76;
+	background: rgba(198, 90, 67, 0.12);
+	color: var(--ink);
+}

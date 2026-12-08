@@ -1,43 +1,52 @@
-<header class="masthead">
-  <%= link_to "Watch List", root_path, class: "brand" %>
-  <%= link_to "Create a list", new_list_path, class: "button" %>
+<header class="masthead cinema-nav">
+  <%= link_to root_path, class: "brand" do %>
+    <span class="brand__mark">FRAME</span>
+    <span class="brand__caption">FILM CLUB</span>
+  <% end %>
+  <nav class="cinema-nav__links" aria-label="Navegación principal">
+    <%= link_to "Mis listas", "#your-lists", class: "cinema-nav__link" %>
+    <%= link_to "Crear lista", new_list_path, class: "button" %>
+  </nav>
 </header>
 
-<section class="page-heading">
-  <div>
-    <p class="eyebrow">Your collection</p>
-    <h1>Stories worth<br>keeping close.</h1>
-    <p>Make a list for every mood, then save the films you want to remember.</p>
-  </div>
-</section>
-
-<section aria-labelledby="lists-heading">
+<section class="collection" id="your-lists" aria-labelledby="lists-heading">
   <div class="section-heading">
-    <h2 id="lists-heading">Your lists</h2>
-    <span><%= pluralize(@lists.size, "list") %></span>
+    <div>
+      <p class="eyebrow">Tu colección personal</p>
+      <h2 id="lists-heading">Mis listas</h2>
+    </div>
+    <span><%= pluralize(@lists.size, "lista") %></span>
   </div>
 
   <% if @lists.any? %>
     <div class="list-grid">
       <% @lists.each do |list| %>
+        <% featured_movie = list.bookmarks.first&.movie %>
         <%= link_to list_path(list), class: "list-card" do %>
           <% if list.cover.attached? %>
             <%= image_tag list.cover, alt: "Cover for #{list.name}", class: "list-card__cover", loading: "lazy" %>
+          <% elsif featured_movie&.poster_url.present? %>
+            <%= image_tag featured_movie.poster_url, alt: "Poster for #{featured_movie.title}", class: "list-card__cover", loading: "lazy" %>
+          <% elsif @fallback_list_cover %>
+            <%= image_tag @fallback_list_cover, alt: "Cover for #{list.name}", class: "list-card__cover", loading: "lazy" %>
           <% else %>
             <div class="list-card__cover list-card__cover--empty">No cover uploaded</div>
           <% end %>
           <div>
-            <p class="eyebrow">Watch list</p>
+            <p class="eyebrow">Colección</p>
             <h2><%= list.name %></h2>
+            <% if featured_movie %>
+              <p class="list-card__movie"><%= featured_movie.title %></p>
+            <% end %>
           </div>
           <div class="list-card__footer">
             <span><%= pluralize(list.bookmarks.size, "film") %></span>
-            <span>Open list &rarr;</span>
+            <span>Abrir lista &rarr;</span>
           </div>
         <% end %>
       <% end %>
     </div>
   <% else %>
-    <p class="empty-state">No lists yet. Create one to start saving films.</p>
+    <p class="empty-state">Todavía no tienes listas. Crea una para empezar tu colección.</p>
   <% end %>
 </section>
