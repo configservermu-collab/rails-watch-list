@@ -1,0 +1,43 @@
+<header class="masthead">
+  <%= link_to "Watch List", root_path, class: "brand" %>
+  <%= link_to "Create a list", new_list_path, class: "button" %>
+</header>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Your collection</p>
+    <h1>Stories worth<br>keeping close.</h1>
+    <p>Make a list for every mood, then save the films you want to remember.</p>
+  </div>
+</section>
+
+<section aria-labelledby="lists-heading">
+  <div class="section-heading">
+    <h2 id="lists-heading">Your lists</h2>
+    <span><%= pluralize(@lists.size, "list") %></span>
+  </div>
+
+  <% if @lists.any? %>
+    <div class="list-grid">
+      <% @lists.each do |list| %>
+        <%= link_to list_path(list), class: "list-card" do %>
+          <% if list.cover.attached? %>
+            <%= image_tag list.cover, alt: "Cover for #{list.name}", class: "list-card__cover", loading: "lazy" %>
+          <% else %>
+            <div class="list-card__cover list-card__cover--empty">No cover uploaded</div>
+          <% end %>
+          <div>
+            <p class="eyebrow">Watch list</p>
+            <h2><%= list.name %></h2>
+          </div>
+          <div class="list-card__footer">
+            <span><%= pluralize(list.bookmarks.size, "film") %></span>
+            <span>Open list &rarr;</span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="empty-state">No lists yet. Create one to start saving films.</p>
+  <% end %>
+</section>

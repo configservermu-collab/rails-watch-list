@@ -1,0 +1,41 @@
+<header class="masthead">
+  <%= link_to "Watch List", root_path, class: "brand" %>
+  <%= link_to "Back to lists", lists_path, class: "button--quiet" %>
+</header>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">New collection</p>
+    <h1>Name your list.</h1>
+    <p>Choose a name that will make it easy to find this collection later.</p>
+  </div>
+</section>
+
+<%= form_with model: @list, class: "form-panel" do |form| %>
+  <% if @list.errors.any? %>
+    <div class="form-error" role="alert">
+      <p>Please fix the following:</p>
+      <ul>
+        <% @list.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name, "List name" %>
+    <%= form.text_field :name, required: true, maxlength: 100, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :cover, "List cover image" %>
+    <%= form.file_field :cover, accept: "image/*" %>
+    <p class="field-hint">Choose an image from your device to represent this list.</p>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit "Create list", class: "button" %>
+    <%= link_to "Cancel", lists_path, class: "button--quiet" %>
+  </div>
+<% end %>

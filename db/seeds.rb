@@ -7,3 +7,35 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+# These movies are choices for bookmarks; users do not create movie records.
+[
+	{
+		title: "Wonder Woman 1984",
+		overview: "Wonder Woman comes into conflict with the Soviet Union during the Cold War in the 1980s.",
+		poster_url: "https://image.tmdb.org/t/p/original/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg",
+		rating: 6.9
+	},
+	{
+		title: "The Shawshank Redemption",
+		overview: "Framed in the 1940s for double murder, upstanding banker Andy Dufresne begins a new life at Shawshank prison.",
+		poster_url: "https://image.tmdb.org/t/p/original/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",
+		rating: 8.7
+	},
+	{
+		title: "Titanic",
+		overview: "101-year-old Rose DeWitt Bukater tells the story of her life aboard the Titanic.",
+		poster_url: "https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+		rating: 7.9
+	},
+	{
+		title: "Ocean's Eight",
+		overview: "Debbie Ocean gathers a crew of thieves to pull off the heist of the century.",
+		poster_url: "https://image.tmdb.org/t/p/original/MvYpKlpFukTivnlBhizGbkAe3v.jpg",
+		rating: 7.0
+	}
+].each do |movie_attributes|
+	Movie.find_or_create_by!(title: movie_attributes[:title]) do |movie|
+		movie.assign_attributes(movie_attributes)
+	end
+end

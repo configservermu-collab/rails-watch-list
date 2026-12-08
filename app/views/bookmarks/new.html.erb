@@ -1,0 +1,41 @@
+<header class="masthead">
+  <%= link_to "Watch List", root_path, class: "brand" %>
+  <%= link_to "Back to #{@list.name}", list_path(@list), class: "button--quiet" %>
+</header>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow"><%= @list.name %></p>
+    <h1>Add a film.</h1>
+    <p>Choose a movie from the available catalogue and leave a note for this list.</p>
+  </div>
+</section>
+
+<%= form_with model: [@list, @bookmark], class: "form-panel" do |form| %>
+  <% if @bookmark.errors.any? %>
+    <div class="form-error" role="alert">
+      <p>Please fix the following:</p>
+      <ul>
+        <% @bookmark.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :movie_id, "Movie" %>
+    <%= form.collection_select :movie_id, @movies, :id, :title, { prompt: "Choose a movie" }, { required: true } %>
+  </div>
+
+  <div class="field">
+    <%= form.label :comment, "Your note" %>
+    <%= form.text_area :comment, minlength: 6, required: true %>
+    <p class="field-hint">Write at least 6 characters.</p>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit "Save film", class: "button" %>
+    <%= link_to "Cancel", list_path(@list), class: "button--quiet" %>
+  </div>
+<% end %>

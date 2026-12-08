@@ -11,4 +11,13 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  root "lists#index"
+
+  resources :lists, only: %i[index show new create] do
+    # Nest bookmarks only where a list is needed to create one.
+    resources :bookmarks, only: %i[new create]
+  end
+
+  resources :bookmarks, only: :destroy
 end
